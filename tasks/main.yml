@@ -1,0 +1,21 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for LightHouse
+    - name: Создать директорию для LightHouse
+      ansible.builtin.file:
+        path: "{{ lighthouse_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Скачать архив LightHouse
+      ansible.builtin.get_url:
+        url: "{{ lighthouse_url }}"
+        dest: "/tmp/lighthouse.zip"
+        mode: "0644"
+
+    - name: Распаковать LightHouse в рабочую директорию
+      ansible.builtin.unarchive:
+        src: "/tmp/lighthouse.zip"
+        dest: "{{ lighthouse_dir }}"
+        remote_src: yes
+        extra_opts: ["--strip-components=1"]
